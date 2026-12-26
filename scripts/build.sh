@@ -99,16 +99,20 @@ if grep -qiE "plugin-boards|focalboard" "${TAR_LIST}"; then
 fi
 
 # Verify binary metadata: Linux amd64, production tag, zero enterprise tag/symbols, and embedded BuildHash
-go version -m "${SRC_DIR}/server/bin/mattermost"
+go version -m "${SRC_DIR}/server/bin/mattermost" | grep -E "^\s*(path|mod|build)\s"
+go version -m "${SRC_DIR}/server/bin/mmctl" | grep -E "^\s*(path|mod|build)\s"
 if go version -m "${SRC_DIR}/server/bin/mattermost" | grep -E "build[[:space:]]+-tags=" | grep -q "enterprise"; then
   echo "ERROR: Binary unexpectedly compiled with 'enterprise' build tag!" >&2
   exit 1
 fi
 if ! grep -aq "${UPSTREAM_COMMIT}" "${SRC_DIR}/server/bin/mattermost"; then
-  echo "ERROR: Binary missing embedded upstream BuildHash (${UPSTREAM_COMMIT})!" >&2
+  echo "ERROR: server binary missing embedded upstream BuildHash (${UPSTREAM_COMMIT})!" >&2
   exit 1
 fi
-"${SRC_DIR}/server/bin/mmctl" version
+if ! grep -aq "${UPSTREAM_COMMIT}" "${SRC_DIR}/server/bin/mmctl"; then
+  echo "ERROR: mmctl binary missing embedded upstream gitCommit (${UPSTREAM_COMMIT})!" >&2
+  exit 1
+fi
 
 cp "${RAW_TARBALL}" "${OUT_TARBALL}"
 cp "${REPO_ROOT}/patches/limits.patch" "${ARTIFACTS_DIR}/limits.patch"
