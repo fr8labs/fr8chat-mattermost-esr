@@ -1,0 +1,28 @@
+Fr8Chat (Open-Source AGPLv3 Build)
+==================================
+
+This repository produces a modified, self-compiled open-source build derived from
+upstream Mattermost Extended Support Release (ESR) source code:
+  https://github.com/mattermost/mattermost
+
+License Notice (GNU AGPL v3.0)
+------------------------------
+Pursuant to Mattermost's LICENSE.txt ("Compiled without MATTERMOST_ENTERPRISE_ENABLED
+or when modified, this software is licensed under the GNU Affero General Public
+License v3.0"), this modified Team Edition build (`BUILD_ENTERPRISE_READY=false`)
+and the accompanying patch (`patches/limits.patch`) are distributed under the terms
+of the GNU Affero General Public License v3.0 (see `LICENSE`).
+
+Original upstream portions remain:
+  Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+  Upstream third-party notices are preserved in the packaged `NOTICE.txt` and at:
+  https://github.com/mattermost/mattermost/blob/master/NOTICE.txt
+
+Patch & build scripts in this repository:
+  Copyright (c) 2026 Fr8Labs. Licensed under GNU AGPL v3.0.
+
+Trademark Notice
+----------------
+"Mattermost" and the Mattermost compass logomark are trademarks of Mattermost, Inc.
+This build is a modified community/internal open-source build branded as "Fr8Chat"
+and is NOT an official binary distributed, endorsed, or supported by Mattermost, Inc.

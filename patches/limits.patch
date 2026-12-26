@@ -1,0 +1,187 @@
+diff --git a/server/Makefile b/server/Makefile
+index be42714d..d7e9a034 100644
+--- a/server/Makefile
++++ b/server/Makefile
+@@ -163,7 +163,6 @@ PLUGIN_PACKAGES += mattermost-plugin-playbooks-v2.9.8
+ PLUGIN_PACKAGES += mattermost-plugin-servicenow-v2.4.0
+ PLUGIN_PACKAGES += mattermost-plugin-zoom-v1.13.1
+ PLUGIN_PACKAGES += mattermost-plugin-agents-v2.0.10
+-PLUGIN_PACKAGES += mattermost-plugin-boards-v9.2.9
+ PLUGIN_PACKAGES += mattermost-plugin-user-survey-v1.1.1
+ PLUGIN_PACKAGES += mattermost-plugin-mscalendar-v1.6.4
+ PLUGIN_PACKAGES += mattermost-plugin-msteams-meetings-v2.4.1
+diff --git a/server/channels/app/limits.go b/server/channels/app/limits.go
+index 45448e4b..a45e7ee2 100644
+--- a/server/channels/app/limits.go
++++ b/server/channels/app/limits.go
+@@ -10,8 +10,8 @@ import (
+ )
+ 
+ const (
+-	maxUsersLimit     = 200
+-	maxUsersHardLimit = 250
++	maxUsersLimit     = 0
++	maxUsersHardLimit = 0
+ )
+ 
+ // GetServerLimits returns the server's seat/post-history limits. The license-derived
+diff --git a/server/public/model/config.go b/server/public/model/config.go
+index 11ceee9f..48d60785 100644
+--- a/server/public/model/config.go
++++ b/server/public/model/config.go
+@@ -126,7 +126,7 @@ const (
+ 	ServiceSettingsDefaultMaxURLLength           = 2048
+ 	ServiceSettingsMaxUniqueReactionsPerPost     = 500
+ 
+-	TeamSettingsDefaultSiteName              = "Mattermost"
++	TeamSettingsDefaultSiteName              = "Fr8Chat"
+ 	TeamSettingsDefaultMaxUsersPerTeam       = 50
+ 	TeamSettingsDefaultCustomBrandText       = ""
+ 	TeamSettingsDefaultCustomDescriptionText = ""
+diff --git a/webapp/channels/src/components/about_build_modal/about_build_modal.tsx b/webapp/channels/src/components/about_build_modal/about_build_modal.tsx
+index bcdf4440..1fcb4217 100644
+--- a/webapp/channels/src/components/about_build_modal/about_build_modal.tsx
++++ b/webapp/channels/src/components/about_build_modal/about_build_modal.tsx
+@@ -12,7 +12,7 @@ import {Client4} from 'mattermost-redux/client';
+ import CopyButton from 'components/copy_button';
+ import ExternalLink from 'components/external_link';
+ import Nbsp from 'components/html_entities/nbsp';
+-import MattermostLogo from 'components/widgets/icons/mattermost_logo';
++import {ProductChannelsIcon} from '@mattermost/compass-icons/components';
+ 
+ import {AboutLinks} from 'utils/constants';
+ import {getSkuDisplayName} from 'utils/subscription';
+@@ -100,15 +100,12 @@ export default function AboutBuildModal(props: Props) {
+ 
+     let learnMore = (
+         <div>
+-            <FormattedMessage
+-                id='about.teamEditionLearn'
+-                defaultMessage='Join the Mattermost community at '
+-            />
++            <span>{'Self-compiled open-source fork based on Mattermost ESR under GNU AGPL v3.0 (not an official Mattermost, Inc. binary). Source & patch: '}</span>
+             <ExternalLink
+                 location='about_build_modal'
+-                href='https://mattermost.com/community/'
++                href='https://github.com/fr8labs/fr8chat-mattermost-esr'
+             >
+-                {'mattermost.com/community/'}
++                {'github.com/fr8labs/fr8chat-mattermost-esr'}
+             </ExternalLink>
+         </div>
+     );
+@@ -327,12 +324,12 @@ export default function AboutBuildModal(props: Props) {
+             <Modal.Body>
+                 <div className='about-modal__content'>
+                     <div className='about-modal__logo'>
+-                        <MattermostLogo/>
++                        <ProductChannelsIcon size={64}/>
+                     </div>
+                     <div>
+                         <h3 className='about-modal__title'>
+                             <strong>
+-                                {'Mattermost'} {title}
++                                {config.SiteName || 'Fr8Chat'} {'Open-Source Build ('}{title}{')'}
+                             </strong>
+                         </h3>
+                         <p className='about-modal__subtitle pb-2'>
+diff --git a/webapp/channels/src/components/global_header/left_controls/product_menu/product_branding_team_edition/product_branding_free_edition.tsx b/webapp/channels/src/components/global_header/left_controls/product_menu/product_branding_team_edition/product_branding_free_edition.tsx
+index 93cb8ab2..a4a55b41 100644
+--- a/webapp/channels/src/components/global_header/left_controls/product_menu/product_branding_team_edition/product_branding_free_edition.tsx
++++ b/webapp/channels/src/components/global_header/left_controls/product_menu/product_branding_team_edition/product_branding_free_edition.tsx
+@@ -1,15 +1,13 @@
+ // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
+-// See LICENSE.txt for license information.
++// Modified by Fr8Labs under GNU AGPL v3.0. See LICENSE.txt for license information.
+ 
+ import React from 'react';
+ import {useSelector} from 'react-redux';
+ import styled from 'styled-components';
+ 
+-import {getLicense} from 'mattermost-redux/selectors/entities/general';
++import {ProductChannelsIcon} from '@mattermost/compass-icons/components';
+ 
+-import Logo from 'components/common/svg_images_components/logo_dark_blue_svg';
+-
+-import {LicenseSkus} from 'utils/constants';
++import {getConfig} from 'mattermost-redux/selectors/entities/general';
+ 
+ const ProductBrandingFreeEditionContainer = styled.span`
+     display: flex;
+@@ -20,10 +18,12 @@ const ProductBrandingFreeEditionContainer = styled.span`
+     }
+ `;
+ 
+-const StyledLogo = styled(Logo)`
+-    path {
+-        fill: rgba(var(--sidebar-text-rgb), 0.75);
+-    }
++const BrandTitle = styled.span`
++    font-family: 'Metropolis', 'Open Sans', sans-serif;
++    font-size: 16px;
++    line-height: 24px;
++    font-weight: 700;
++    color: rgba(var(--sidebar-text-rgb), 0.92);
+ `;
+ 
+ const Badge = styled.span`
+@@ -31,33 +31,25 @@ const Badge = styled.span`
+     align-self: center;
+     padding: 2px 6px;
+     border-radius: var(--radius-s);
+-    margin-left: 12px;
+-    background: rgba(var(--sidebar-text-rgb), 0.08);
+-    color: rgba(var(--sidebar-text-rgb), 0.75);
++    margin-left: 10px;
++    background: rgba(var(--sidebar-text-rgb), 0.10);
++    color: rgba(var(--sidebar-text-rgb), 0.80);
+     font-family: 'Open Sans', sans-serif;
+     font-size: 10px;
+     font-weight: 600;
+-    letter-spacing: 0.025em;
++    letter-spacing: 0.03em;
+     line-height: 16px;
+ `;
+ 
+ const ProductBrandingFreeEdition = (): JSX.Element => {
+-    const license = useSelector(getLicense);
+-
+-    let badgeText = '';
+-    if (license?.SkuShortName === LicenseSkus.Entry) {
+-        badgeText = 'ENTRY EDITION';
+-    } else if (license?.IsLicensed === 'false') {
+-        badgeText = 'TEAM EDITION';
+-    }
++    const config = useSelector(getConfig);
++    const siteName = config?.SiteName || 'Fr8Chat';
+ 
+     return (
+         <ProductBrandingFreeEditionContainer tabIndex={-1}>
+-            <StyledLogo
+-                width={116}
+-                height={20}
+-            />
+-            <Badge>{badgeText}</Badge>
++            <ProductChannelsIcon size={22}/>
++            <BrandTitle>{siteName}</BrandTitle>
++            <Badge>{'FR8LABS'}</Badge>
+         </ProductBrandingFreeEditionContainer>
+     );
+ };
+diff --git a/webapp/channels/src/root.html b/webapp/channels/src/root.html
+index df18dc90..704fcbb0 100644
+--- a/webapp/channels/src/root.html
++++ b/webapp/channels/src/root.html
+@@ -7,10 +7,10 @@
+     <meta name='robots' content='noindex, nofollow'>
+     <meta name='referrer' content='no-referrer'>
+ 
+-    <title>Mattermost</title>
++    <title>Fr8Chat</title>
+ 
+     <meta name='mobile-web-app-capable' content='yes'>
+-    <meta name='application-name' content='Mattermost'>
++    <meta name='application-name' content='Fr8Chat'>
+     <meta name='format-detection' content='telephone=no'>
+ 
+     <link rel="icon" type="image/png" href="/static/images/favicon/favicon-default-16x16.png" sizes="16x16">
