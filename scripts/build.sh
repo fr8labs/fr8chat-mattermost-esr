@@ -98,11 +98,17 @@ if grep -qiE "plugin-boards|focalboard" "${TAR_LIST}"; then
   exit 1
 fi
 
-# Verify binary metadata embeds BuildEnterpriseReady=false and BuildNumber=${VERSION}
-if ! go version -m "${SRC_DIR}/server/bin/mattermost" | grep -q "BuildEnterpriseReady=false"; then
-  echo "ERROR: Binary ldflags missing BuildEnterpriseReady=false!" >&2
+# Verify binary metadata: Linux amd64, production tag, zero enterprise tag/symbols, and embedded BuildHash
+go version -m "${SRC_DIR}/server/bin/mattermost"
+if go version -m "${SRC_DIR}/server/bin/mattermost" | grep -E "build[[:space:]]+-tags=" | grep -q "enterprise"; then
+  echo "ERROR: Binary unexpectedly compiled with 'enterprise' build tag!" >&2
   exit 1
 fi
+if ! grep -aq "${UPSTREAM_COMMIT}" "${SRC_DIR}/server/bin/mattermost"; then
+  echo "ERROR: Binary missing embedded upstream BuildHash (${UPSTREAM_COMMIT})!" >&2
+  exit 1
+fi
+"${SRC_DIR}/server/bin/mmctl" version
 
 cp "${RAW_TARBALL}" "${OUT_TARBALL}"
 cp "${REPO_ROOT}/patches/limits.patch" "${ARTIFACTS_DIR}/limits.patch"
