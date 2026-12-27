@@ -68,6 +68,8 @@ GOOS=linux GOARCH=amd64 go build ${GOFLAGS} -trimpath -ldflags "${MMCTL_LDFLAGS}
 GOOS=linux GOARCH=amd64 go build ${GOFLAGS} -trimpath -tags "production" -ldflags "${SERVER_LDFLAGS}" -o bin/mattermost ./cmd/mattermost
 
 echo "Packaging Linux amd64 release tarball..."
+# Exclude Enterprise-only Playbooks v2.x prepackaged bundle so Team Edition upgrades stay error-free
+sed -i '/mattermost-plugin-playbooks-v2/d' Makefile
 make package-linux-amd64 BUILD_ENTERPRISE=false BUILD_NUMBER="${VERSION}"
 rm -rf tmpprepackaged dist/mattermost
 popd >/dev/null
@@ -93,8 +95,8 @@ for req in "mattermost/bin/mattermost" "mattermost/bin/mmctl" "mattermost/client
   fi
 done
 
-if grep -qiE "plugin-boards|focalboard" "${TAR_LIST}"; then
-  echo "ERROR: Mattermost Boards / focalboard was found in prepackaged_plugins!" >&2
+if grep -qiE "plugin-boards|focalboard|plugin-playbooks-v2" "${TAR_LIST}"; then
+  echo "ERROR: Mattermost Boards / focalboard or licensed Playbooks v2 was found in prepackaged_plugins!" >&2
   exit 1
 fi
 

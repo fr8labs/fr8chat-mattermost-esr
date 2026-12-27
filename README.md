@@ -7,7 +7,7 @@ Reproducible Dockerized build pipeline for **Fr8Chat**, Fr8Labs's self-compiled 
 1. **Upstream ESR Pin:** Clones the exact upstream release tag (default `v11.7.18` ESR) inside a hermetic Go `1.26.10` + Node `24.11` Docker container (`Dockerfile.builder`).
 2. **Minimal Patch (`patches/limits.patch`):**
    - `server/channels/app/limits.go`: Sets `maxUsersLimit = 0` and `maxUsersHardLimit = 0` (disabling the artificial 200/250 user cap in unlicensed builds; `PostHistoryLimit` is already `0` in Team Edition).
-   - `server/Makefile`: Removes `mattermost-plugin-boards` (`focalboard`) from `PLUGIN_PACKAGES` so Boards is excluded from the packaged tarball.
+   - `server/Makefile` & `scripts/build.sh`: Removes `mattermost-plugin-boards` (`focalboard`) and licensed `mattermost-plugin-playbooks-v2` from `PLUGIN_PACKAGES` so neither is bundled in the Team Edition tarball.
    - `server/public/model/config.go`, `webapp/channels/src/root.html`, `product_branding_free_edition.tsx`, and `about_build_modal.tsx`: Applies `Fr8Chat` fork naming and GNU AGPL v3.0 source disclosure in accordance with Mattermost's Trademark Guidelines and AGPLv3 Section 13.
 3. **Custom Favicon & Brand Assets (`branding/`):** Bundles Fr8Labs favicons into the compiled `client/` bundle and archives `fr8labs_logo.png` alongside the release tarball.
 4. **Clean Team Edition Binary (`BUILD_ENTERPRISE_READY=false`):** Compiles Linux `amd64` `mattermost` + `mmctl` and packages `fr8chat-mattermost-team-<TAG>-linux-amd64.tar.gz` plus `BUILD_MANIFEST.json` and `SHA256SUMS.txt`.
