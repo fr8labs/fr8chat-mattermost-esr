@@ -19,8 +19,8 @@
     return; // 100% inert on white-label customer domains
   }
 
-  var STORAGE_KEY = 'fr8chat_theme_preset_v1';
-  var DEFAULT_THEME = 'midnight_radar';
+  var STORAGE_KEY = 'fr8chat_theme_preset_v2';
+  var DEFAULT_THEME = 'sunset_tradewind';
 
   var THEMES = {
     midnight_radar: {
@@ -338,18 +338,14 @@
       trialClose.click();
     }
 
-    // 1. Mount Fr8Labs logo mark inside top-left brand header
+    // 1. Mount Fr8Labs logo mark inside top-left brand header (visibility toggled cleanly via CSS for Classic Stock)
     var brandBox = document.querySelector('[class*="ProductBrandingFreeEditionContainer"]');
     if (brandBox && !brandBox.querySelector('.fr8-header-logo')) {
-      var firstSvg = brandBox.querySelector('svg');
       var img = document.createElement('img');
       img.className = 'fr8-header-logo';
       img.src = '/static/fr8labs_logo.png';
       img.alt = 'Fr8Labs';
-      img.onerror = function () { img.style.display = 'none'; if (firstSvg) firstSvg.style.display = ''; };
-      if (firstSvg) {
-        firstSvg.style.display = 'none';
-      }
+      img.addEventListener('error', function () { img.style.display = 'none'; });
       brandBox.insertBefore(img, brandBox.firstChild);
     }
 

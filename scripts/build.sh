@@ -52,7 +52,7 @@ import sys
 p = sys.argv[1]
 h = open(p).read()
 if "fr8labs-theme-studio.js" not in h:
-    inj = '\n    <link rel="stylesheet" href="/static/fr8labs-theme-studio.css?v=4">\n    <script src="/static/fr8labs-theme-studio.js?v=4" defer></script>\n</head>'
+    inj = '\n    <link rel="stylesheet" href="/static/fr8labs-theme-studio.css?v=5">\n    <script src="/static/fr8labs-theme-studio.js?v=5" defer></script>\n</head>'
     h = h.replace("</head>", inj, 1)
     open(p, "w").write(h)
 PY
