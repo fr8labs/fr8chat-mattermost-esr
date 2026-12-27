@@ -103,18 +103,48 @@ html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .SidebarLink.acti
   font-weight: 600 !important;
 }
 
-/* --- 4. Center Channel Canvas, Shipping-Route Backdrop, Sticky Glass Header & Posts --- */
-html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) #app-content,
-html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .post-list__dynamic {
+/* --- 4. Center Channel Canvas, Subtle Centered Fr8Labs Watermark, Sticky Glass Header & Posts --- */
+html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) #app-content {
+  position: relative !important;
   background-color: var(--center-channel-bg) !important;
   background-image: var(--fr8-canvas-pattern, var(--fr8-grid-dark)) !important;
   background-size: 640px 420px !important;
-  background-attachment: fixed !important;
 }
 
-html[data-fr8-brand="fr8labs"][data-fr8-mode="light"]:not([data-fr8-theme="classic"]) #app-content,
-html[data-fr8-brand="fr8labs"][data-fr8-mode="light"]:not([data-fr8-theme="classic"]) .post-list__dynamic {
+html[data-fr8-brand="fr8labs"][data-fr8-mode="light"]:not([data-fr8-theme="classic"]) #app-content {
   background-image: var(--fr8-grid-light) !important;
+}
+
+/* Large, faint, stationary light-gray Fr8Labs brand watermark centered behind messages */
+html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) #app-content::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background-image: url("/static/fr8labs_watermark_light.png");
+  background-repeat: no-repeat;
+  background-position: center 46%;
+  background-size: min(460px, 48%) auto;
+  opacity: 0.052;
+}
+
+html[data-fr8-brand="fr8labs"][data-fr8-mode="light"]:not([data-fr8-theme="classic"]) #app-content::before {
+  background-image: url("/static/fr8labs_watermark_dark.png");
+  opacity: 0.055;
+}
+
+/* Make inner scroll wrappers transparent so the stationary watermark shines softly behind posts */
+html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .post-list-holder-by-time,
+html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .post-list__dynamic {
+  background: transparent !important;
+}
+
+html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) #post-list,
+html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) #channel-header,
+html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) #post-create {
+  position: relative;
+  z-index: 1;
 }
 
 html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) #channel-header {

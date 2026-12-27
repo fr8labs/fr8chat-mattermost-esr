@@ -45,6 +45,8 @@ pushd "${SRC_DIR}/webapp" >/dev/null
 CI=true NODE_OPTIONS="--max-old-space-size=8192" make dist
 # Bundle decoupled, hostname-safe Fr8Labs Theme Studio assets into compiled client/ dist
 cp -f "${REPO_ROOT}/branding/fr8labs_logo.png" "${SRC_DIR}/webapp/channels/dist/fr8labs_logo.png"
+cp -f "${REPO_ROOT}/branding/fr8labs_watermark_light.png" "${SRC_DIR}/webapp/channels/dist/fr8labs_watermark_light.png"
+cp -f "${REPO_ROOT}/branding/fr8labs_watermark_dark.png" "${SRC_DIR}/webapp/channels/dist/fr8labs_watermark_dark.png"
 cp -f "${REPO_ROOT}/branding/fr8labs-theme-studio.css" "${SRC_DIR}/webapp/channels/dist/fr8labs-theme-studio.css"
 cp -f "${REPO_ROOT}/branding/fr8labs-theme-studio.js" "${SRC_DIR}/webapp/channels/dist/fr8labs-theme-studio.js"
 python3 - "${SRC_DIR}/webapp/channels/dist/root.html" << 'PY'
@@ -52,7 +54,7 @@ import sys
 p = sys.argv[1]
 h = open(p).read()
 if "fr8labs-theme-studio.js" not in h:
-    inj = '\n    <link rel="stylesheet" href="/static/fr8labs-theme-studio.css?v=6">\n    <script src="/static/fr8labs-theme-studio.js?v=6" defer></script>\n</head>'
+    inj = '\n    <link rel="stylesheet" href="/static/fr8labs-theme-studio.css?v=7">\n    <script src="/static/fr8labs-theme-studio.js?v=7" defer></script>\n</head>'
     h = h.replace("</head>", inj, 1)
     open(p, "w").write(h)
 PY
