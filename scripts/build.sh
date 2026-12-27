@@ -43,6 +43,19 @@ cp -f "${REPO_ROOT}/branding/favicons/"*.png "${SRC_DIR}/webapp/channels/src/ima
 echo "=== [4/6] Building webapp static assets (Node $(node -v), npm $(npm -v)) ==="
 pushd "${SRC_DIR}/webapp" >/dev/null
 CI=true NODE_OPTIONS="--max-old-space-size=8192" make dist
+# Bundle decoupled, hostname-safe Fr8Labs Theme Studio assets into compiled client/ dist
+cp -f "${REPO_ROOT}/branding/fr8labs_logo.png" "${SRC_DIR}/webapp/channels/dist/fr8labs_logo.png"
+cp -f "${REPO_ROOT}/branding/fr8labs-theme-studio.css" "${SRC_DIR}/webapp/channels/dist/fr8labs-theme-studio.css"
+cp -f "${REPO_ROOT}/branding/fr8labs-theme-studio.js" "${SRC_DIR}/webapp/channels/dist/fr8labs-theme-studio.js"
+python3 - "${SRC_DIR}/webapp/channels/dist/root.html" << 'PY'
+import sys
+p = sys.argv[1]
+h = open(p).read()
+if "fr8labs-theme-studio.js" not in h:
+    inj = '\n    <link rel="stylesheet" href="/static/fr8labs-theme-studio.css?v=4">\n    <script src="/static/fr8labs-theme-studio.js?v=4" defer></script>\n</head>'
+    h = h.replace("</head>", inj, 1)
+    open(p, "w").write(h)
+PY
 popd >/dev/null
 
 echo "=== [5/6] Compiling Team Edition Linux amd64 server + mmctl (Go $(go version)) ==="
