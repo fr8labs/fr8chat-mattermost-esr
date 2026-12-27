@@ -19,10 +19,48 @@
     return; // 100% inert on white-label customer domains
   }
 
-  var STORAGE_KEY = 'fr8chat_theme_preset_v2';
+  var STORAGE_KEY = 'fr8chat_theme_preset_v3';
   var DEFAULT_THEME = 'sunset_tradewind';
 
   var THEMES = {
+    sunset_tradewind: {
+      label: 'Indigo Horizon',
+      mode: 'dark',
+      swatches: ['#120e29', '#131126', '#f97316'],
+      vars: {
+        sidebarBg: '#120e29',
+        sidebarText: '#e0e7ff',
+        sidebarUnreadText: '#ffffff',
+        sidebarTextHoverBg: '#231c4c',
+        sidebarTextActiveBorder: '#f97316',
+        sidebarTextActiveColor: '#ffffff',
+        sidebarHeaderBg: '#0c091d',
+        sidebarTeambarBg: '#080614',
+        sidebarHeaderTextColor: '#f5f3ff',
+        onlineIndicator: '#22c55e',
+        awayIndicator: '#fb923c',
+        dndIndicator: '#f43f5e',
+        mentionBg: '#f97316',
+        mentionColor: '#ffffff',
+        centerChannelBg: '#111022',
+        centerChannelColor: '#eef2ff',
+        newMessageSeparator: '#fb923c',
+        linkColor: '#a5b4fc',
+        buttonBg: '#6366f1',
+        buttonColor: '#ffffff',
+        errorText: '#fb7185',
+        mentionHighlightBg: '#261f47',
+        mentionHighlightLink: '#fdba74'
+      },
+      chrome: {
+        headerGrad: 'linear-gradient(90deg, #080614 0%, #191338 50%, #0d0a20 100%)',
+        sidebarGrad: 'linear-gradient(180deg, #0f0b24 0%, #1c1540 54%, #0b081a 100%)',
+        teambarGrad: 'linear-gradient(180deg, #070511 0%, #120e29 100%)',
+        activePill: 'linear-gradient(90deg, rgba(249, 115, 22, 0.25) 0%, rgba(99, 102, 241, 0.12) 100%)',
+        accentBorder: 'rgba(129, 140, 248, 0.28)',
+        accentGlow: 'rgba(249, 115, 22, 0.35)'
+      }
+    },
     midnight_radar: {
       label: 'Midnight Radar',
       mode: 'dark',
@@ -135,44 +173,6 @@
         activePill: 'linear-gradient(90deg, rgba(45, 212, 191, 0.25) 0%, rgba(13, 148, 136, 0.08) 100%)',
         accentBorder: 'rgba(45, 212, 191, 0.28)',
         accentGlow: 'rgba(45, 212, 191, 0.35)'
-      }
-    },
-    sunset_tradewind: {
-      label: 'Indigo Horizon',
-      mode: 'dark',
-      swatches: ['#120e29', '#131126', '#818cf8'],
-      vars: {
-        sidebarBg: '#120e29',
-        sidebarText: '#e0e7ff',
-        sidebarUnreadText: '#ffffff',
-        sidebarTextHoverBg: '#231c4c',
-        sidebarTextActiveBorder: '#f97316',
-        sidebarTextActiveColor: '#ffffff',
-        sidebarHeaderBg: '#0c091d',
-        sidebarTeambarBg: '#080614',
-        sidebarHeaderTextColor: '#f5f3ff',
-        onlineIndicator: '#22c55e',
-        awayIndicator: '#fb923c',
-        dndIndicator: '#f43f5e',
-        mentionBg: '#f97316',
-        mentionColor: '#ffffff',
-        centerChannelBg: '#111022',
-        centerChannelColor: '#eef2ff',
-        newMessageSeparator: '#fb923c',
-        linkColor: '#a5b4fc',
-        buttonBg: '#6366f1',
-        buttonColor: '#ffffff',
-        errorText: '#fb7185',
-        mentionHighlightBg: '#261f47',
-        mentionHighlightLink: '#fdba74'
-      },
-      chrome: {
-        headerGrad: 'linear-gradient(90deg, #080614 0%, #191338 50%, #0d0a20 100%)',
-        sidebarGrad: 'linear-gradient(180deg, #0f0b24 0%, #1c1540 54%, #0b081a 100%)',
-        teambarGrad: 'linear-gradient(180deg, #070511 0%, #120e29 100%)',
-        activePill: 'linear-gradient(90deg, rgba(249, 115, 22, 0.25) 0%, rgba(99, 102, 241, 0.12) 100%)',
-        accentBorder: 'rgba(129, 140, 248, 0.28)',
-        accentGlow: 'rgba(249, 115, 22, 0.35)'
       }
     },
     classic: {
