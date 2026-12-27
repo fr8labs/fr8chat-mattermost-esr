@@ -269,6 +269,52 @@ html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) #post-create .Adv
   box-shadow: 0 12px 32px rgba(2, 12, 28, 0.24), 0 0 0 3px rgba(var(--button-bg-rgb), 0.18) !important;
 }
 
+/* Override Mattermost legacy CSSOM changeCss() hardcoded colors on textareas, inputs, RHS, separators & links */
+html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) body.app__body,
+html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .app__body .custom-textarea,
+html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .app__body textarea.form-control,
+html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .app__body input.form-control,
+html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) #post_textbox,
+html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) #reply_textbox,
+html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) #edit_textbox,
+html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) #quickSwitchInput,
+html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) #searchBox,
+html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .search-bar__container input,
+html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .app__body .sidebar--right,
+html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .app__body .date-separator .separator__text,
+html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .app__body .emoji-picker {
+  color: var(--center-channel-color) !important;
+  caret-color: var(--sidebar-text-active-border) !important;
+}
+
+html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .app__body .custom-textarea::placeholder,
+html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .app__body input.form-control::placeholder,
+html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .search-bar__container input::placeholder {
+  color: rgba(var(--center-channel-color-rgb), 0.48) !important;
+  opacity: 1 !important;
+}
+
+html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .app__body .btn.btn-transparent,
+html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .app__body .channel-header__info .header-dropdown__icon {
+  color: rgba(var(--center-channel-color-rgb), 0.78) !important;
+}
+
+html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .app__body .channel-header .pinned-posts-button svg,
+html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .app__body .channel-header .channel-header_plugin-dropdown svg,
+html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .app__body .edit-post__actions .icon svg {
+  fill: rgba(var(--center-channel-color-rgb), 0.78) !important;
+}
+
+html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .app__body .date-separator .separator__hr,
+html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .app__body hr {
+  border-color: rgba(var(--center-channel-color-rgb), 0.16) !important;
+}
+
+html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .app__body .post-message__text a,
+html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .app__body .color--link {
+  color: var(--link-color) !important;
+}
+
 /* --- 6. Bespoke Maritime Command Login Experience (/login on Fr8Labs host ONLY) --- */
 html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .header-footer-route,
 html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .header-footer-route-container {
