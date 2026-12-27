@@ -2,7 +2,17 @@
    Fr8Labs Theme Studio for Fr8Chat (Mattermost ESR v11.7+)
    100% Scoped to html[data-fr8-brand="fr8labs"] -> ZERO effect on white-label
    customer domains (chat-freight.ninjavan.co, mattermost.dartforwarding.com, etc.)
+   (Except global removal of upstream "unsupported edition" trial upsell footer)
    ========================================================================== */
+
+/* --- 0. Global Removal of Upstream "Free Unsupported Edition" Upsell Footer
+   Applies across ALL domains (Fr8Labs + all 14 white-label customer portals) --- */
+#startTrial,
+li.MenuStartTrial,
+li.MenuGroup.menu-divider:has(+ #startTrial),
+li.MenuGroup.menu-divider:has(+ li.MenuStartTrial) {
+  display: none !important;
+}
 
 /* --- 1. SVG Maritime Trade-Route & Nautical Grid Data URIs --- */
 html[data-fr8-brand="fr8labs"] {
@@ -248,6 +258,26 @@ html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .post {
 
 html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .Avatar {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18) !important;
+}
+
+/* Replace Mattermost compass SVG on System posts with official Fr8Labs 'fJ' circular emblem (Fr8Labs host only) */
+html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .post.post--system .post__img .icon > svg,
+html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .post__img .icon > svg[aria-label="Mattermost Logo"] {
+  display: none !important;
+}
+
+html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .post.post--system .post__img .icon,
+html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .post__img .icon:has(> svg[aria-label="Mattermost Logo"]) {
+  display: inline-block !important;
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 50% !important;
+  background-color: #ffffff !important;
+  background-image: url("data:image/png;base64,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") !important;
+  background-repeat: no-repeat !important;
+  background-position: center center !important;
+  background-size: 22px 22px !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28) !important;
 }
 
 /* --- 5. Floating Glass Command Composer (#post-create) --- */

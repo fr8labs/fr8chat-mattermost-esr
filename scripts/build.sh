@@ -54,7 +54,7 @@ import sys
 p = sys.argv[1]
 h = open(p).read()
 if "fr8labs-theme-studio.js" not in h:
-    tags = '<link rel="stylesheet" href="/static/fr8labs-theme-studio.css?v=11"><script src="/static/fr8labs-theme-studio.js?v=11"></script>'
+    tags = '<link rel="stylesheet" href="/static/fr8labs-theme-studio.css?v=12"><script src="/static/fr8labs-theme-studio.js?v=12"></script>'
     if '<script src="/static/main.' in h:
         h = h.replace('<script src="/static/main.', tags + '<script src="/static/main.', 1)
     else:

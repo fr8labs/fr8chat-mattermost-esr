@@ -1,0 +1,41 @@
+name: Upstream Mattermost ESR & CVE Security Watch
+
+on:
+  schedule:
+    # Runs every day at 01:15 UTC (09:15 SGT)
+    - cron: '15 1 * * *'
+  workflow_dispatch:
+    inputs:
+      send_heartbeat:
+        description: 'Post a verification status card to Server security alerts even if already up to date'
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  security-watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout Fr8Chat ESR build repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Check upstream Mattermost ESR tags, CVEs, and patch merge cleanliness
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          MATTERMOST_SECURITY_WEBHOOK_URL: ${{ secrets.MATTERMOST_SECURITY_WEBHOOK_URL }}
+          PROD_MATTERMOST_URL: 'https://mattermost.fr8labs.co'
+        run: |
+          EXTRA_ARGS=""
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ] && [ "${{ inputs.send_heartbeat }}" = "true" ]; then
+            EXTRA_ARGS="--heartbeat"
+          fi
+          python3 scripts/check_upstream_security.py ${EXTRA_ARGS}
