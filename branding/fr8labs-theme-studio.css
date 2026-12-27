@@ -1,8 +1,9 @@
 /* ==========================================================================
-   Fr8Labs Theme Studio for Fr8Chat (Mattermost ESR v11.7+)
-   100% Scoped to html[data-fr8-brand="fr8labs"] -> ZERO effect on white-label
-   customer domains (chat-freight.ninjavan.co, mattermost.dartforwarding.com, etc.)
-   (Except global removal of upstream "unsupported edition" trial upsell footer)
+   Fr8Labs & Multi-Tenant White-Label Theme Studio (Mattermost ESR v11.7+)
+   - Zero upstream React .tsx fork divergence: 100% decoupled static CSS/JS layer.
+   - html[data-fr8-brand="fr8labs"]: Fr8Labs internal domains (Indigo Horizon default).
+   - html[data-fr8-brand="tenant"]: All 14 active customer white-label domains,
+     auto-branded with each customer's own logo, primary color, watermark & avatar.
    ========================================================================== */
 
 /* --- 0. Global Removal of Upstream "Free Unsupported Edition" Upsell Footer
@@ -14,16 +15,14 @@ li.MenuGroup.menu-divider:has(+ li.MenuStartTrial) {
   display: none !important;
 }
 
-/* --- 1. SVG Maritime Trade-Route & Nautical Grid Data URIs --- */
-html[data-fr8-brand="fr8labs"] {
+/* --- 1. Default SVG Maritime Trade-Route & Nautical Grid Data URIs --- */
+html[data-fr8-brand] {
   --fr8-grid-dark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='420' viewBox='0 0 640 420'%3E%3Cdefs%3E%3Cpattern id='g' width='40' height='40' patternUnits='userSpaceOnUse'%3E%3Cpath d='M 40 0 L 0 0 0 40' fill='none' stroke='%2338bdf8' stroke-opacity='0.045' stroke-width='1'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='640' height='420' fill='url(%23g)'/%3E%3Cpath d='M -40 310 Q 170 140 360 230 T 680 120' fill='none' stroke='%2338bdf8' stroke-opacity='0.085' stroke-width='1.5' stroke-dasharray='5 7'/%3E%3Cpath d='M -20 120 Q 240 280 470 150 T 680 270' fill='none' stroke='%230ea5e9' stroke-opacity='0.065' stroke-width='1.2'/%3E%3Ccircle cx='148' cy='218' r='3.5' fill='%2338bdf8' fill-opacity='0.18'/%3E%3Ccircle cx='148' cy='218' r='11' fill='none' stroke='%2338bdf8' stroke-opacity='0.09'/%3E%3Ccircle cx='360' cy='230' r='3.5' fill='%2338bdf8' fill-opacity='0.18'/%3E%3Ccircle cx='360' cy='230' r='14' fill='none' stroke='%2338bdf8' stroke-opacity='0.08'/%3E%3Ccircle cx='518' cy='168' r='3' fill='%2338bdf8' fill-opacity='0.16'/%3E%3C/svg%3E");
   --fr8-grid-light: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='420' viewBox='0 0 640 420'%3E%3Cdefs%3E%3Cpattern id='g' width='40' height='40' patternUnits='userSpaceOnUse'%3E%3Cpath d='M 40 0 L 0 0 0 40' fill='none' stroke='%230284c7' stroke-opacity='0.045' stroke-width='1'/%3E%3C/pattern%3E%3C/defs%3E%3Crect width='640' height='420' fill='url(%23g)'/%3E%3Cpath d='M -40 310 Q 170 140 360 230 T 680 120' fill='none' stroke='%230284c7' stroke-opacity='0.09' stroke-width='1.5' stroke-dasharray='5 7'/%3E%3Cpath d='M -20 120 Q 240 280 470 150 T 680 270' fill='none' stroke='%230369a1' stroke-opacity='0.06' stroke-width='1.2'/%3E%3Ccircle cx='148' cy='218' r='3.5' fill='%230284c7' fill-opacity='0.16'/%3E%3Ccircle cx='148' cy='218' r='11' fill='none' stroke='%230284c7' stroke-opacity='0.09'/%3E%3Ccircle cx='360' cy='230' r='3.5' fill='%230284c7' fill-opacity='0.16'/%3E%3C/svg%3E");
-  --fr8-sidebar-grid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cpath d='M 240 0 L 0 0 0 240' fill='none' stroke='%23ffffff' stroke-opacity='0.035' stroke-width='1'/%3E%3Cpath d='M 120 0 L 120 240 M 0 120 L 240 120' fill='none' stroke='%2338bdf8' stroke-opacity='0.03' stroke-width='1' stroke-dasharray='3 6'/%3E%3C/svg%3E");
+  --fr8-sidebar-grid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cpath d='M 240 0 L 0 0 0 240' fill='none' stroke='%23ffffff' stroke-opacity='0.035' stroke-width='1'/%3E%3Cpath d='M 120 0 L 120 240 M 0 120 L 240 120' fill='none' stroke='%23ffffff' stroke-opacity='0.03' stroke-width='1' stroke-dasharray='3 6'/%3E%3C/svg%3E");
 }
 
-/* --- 1.5. Zero-Flash Animated Fr8Labs First-Load Orbital Spinner (#initialPageLoadingScreen) ---
-   100% pure CSS layer over Mattermost's native #initialPageLoadingScreen DOM lifecycle
-   (zero upstream React .tsx patch divergence, zero white flash, auto-fades on .LoadingScreen--loaded) */
+/* --- 1.5. Zero-Flash Animated First-Load Orbital Spinner (#initialPageLoadingScreen) --- */
 @keyframes fr8OrbitSpin {
   0% { transform: translate(-50%, -50%) rotate(0deg); }
   100% { transform: translate(-50%, -50%) rotate(360deg); }
@@ -32,64 +31,64 @@ html[data-fr8-brand="fr8labs"] {
 @keyframes fr8LogoPulse {
   0%, 100% {
     transform: translate(-50%, -50%) scale(1);
-    box-shadow: 0 8px 28px rgba(99, 102, 241, 0.32), 0 0 0 1px rgba(255, 255, 255, 0.16);
+    box-shadow: 0 8px 28px var(--fr8-accent-glow, rgba(99, 102, 241, 0.32)), 0 0 0 1px rgba(148, 163, 184, 0.22);
   }
   50% {
     transform: translate(-50%, -50%) scale(1.045);
-    box-shadow: 0 12px 38px rgba(249, 115, 22, 0.36), 0 0 0 1px rgba(255, 255, 255, 0.28);
+    box-shadow: 0 12px 38px var(--fr8-accent-glow, rgba(249, 115, 22, 0.36)), 0 0 0 1px rgba(148, 163, 184, 0.34);
   }
 }
 
-html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) #initialPageLoadingScreen {
-  background: radial-gradient(circle at 50% 44%, #1b153e 0%, #0d0a20 52%, #060510 100%) !important;
+html[data-fr8-brand]:not([data-fr8-theme="classic"]) #initialPageLoadingScreen {
+  background: var(--fr8-loader-bg-dark, radial-gradient(circle at 50% 44%, #1b153e 0%, #0d0a20 52%, #060510 100%)) !important;
   transition: opacity 0.32s ease !important;
 }
 
-html[data-fr8-brand="fr8labs"][data-fr8-mode="light"]:not([data-fr8-theme="classic"]) #initialPageLoadingScreen {
-  background: radial-gradient(circle at 50% 44%, #e0f2fe 0%, #f4f8fd 58%, #eef4fb 100%) !important;
+html[data-fr8-brand][data-fr8-mode="light"]:not([data-fr8-theme="classic"]) #initialPageLoadingScreen {
+  background: var(--fr8-loader-bg-light, radial-gradient(circle at 50% 44%, #e0f2fe 0%, #f4f8fd 58%, #eef4fb 100%)) !important;
 }
 
-html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) #initialPageLoadingScreen.LoadingScreen--loaded {
+html[data-fr8-brand]:not([data-fr8-theme="classic"]) #initialPageLoadingScreen.LoadingScreen--loaded {
   opacity: 0 !important;
   pointer-events: none !important;
 }
 
-html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) #initialPageLoadingScreen .LoadingScreen__background {
+html[data-fr8-brand]:not([data-fr8-theme="classic"]) #initialPageLoadingScreen .LoadingScreen__background {
   display: none !important;
 }
 
-html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) #initialPageLoadingAnimation {
+html[data-fr8-brand]:not([data-fr8-theme="classic"]) #initialPageLoadingAnimation {
   position: relative !important;
-  width: 164px !important;
-  height: 164px !important;
+  width: 172px !important;
+  height: 172px !important;
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
   opacity: 1 !important;
 }
 
-html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) #initialPageLoadingAnimation > svg {
+html[data-fr8-brand]:not([data-fr8-theme="classic"]) #initialPageLoadingAnimation > svg {
   display: none !important;
 }
 
 /* Spinning dual-accent orbital ring */
-html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) #initialPageLoadingAnimation::before {
+html[data-fr8-brand]:not([data-fr8-theme="classic"]) #initialPageLoadingAnimation::before {
   content: "";
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 148px;
-  height: 148px;
+  width: 154px;
+  height: 154px;
   border-radius: 50%;
-  border: 3px solid rgba(129, 140, 248, 0.14);
-  border-top-color: #f97316;
-  border-right-color: #818cf8;
-  border-bottom-color: rgba(56, 189, 248, 0.45);
-  box-shadow: 0 0 28px rgba(99, 102, 241, 0.28);
+  border: 3px solid rgba(148, 163, 184, 0.16);
+  border-top-color: var(--fr8-orbit-top, #f97316);
+  border-right-color: var(--fr8-orbit-right, #818cf8);
+  border-bottom-color: var(--fr8-orbit-bottom, rgba(56, 189, 248, 0.45));
+  box-shadow: 0 0 28px var(--fr8-accent-glow, rgba(99, 102, 241, 0.28));
   animation: fr8OrbitSpin 1.05s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
 }
 
-/* Pulsing Fr8Labs brand badge centered inside the orbit */
+/* Pulsing Fr8Labs base64 brand badge centered inside the orbit (Fr8Labs host) */
 html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) #initialPageLoadingAnimation::after {
   content: "";
   position: absolute;
@@ -106,14 +105,34 @@ html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) #initialPageLoadi
   animation: fr8LogoPulse 1.8s ease-in-out infinite;
 }
 
-/* --- 2. Global Top Command Header (#global-header) --- */
-html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) #global-header {
-  background: var(--fr8-header-grad, linear-gradient(90deg, #030914 0%, #081b36 48%, #0a2244 76%, #040d1c 100%)) !important;
-  border-bottom: 1px solid var(--fr8-accent-border, rgba(56, 189, 248, 0.30)) !important;
-  box-shadow: 0 4px 22px rgba(2, 12, 28, 0.36) !important;
+/* Pulsing Customer brand badge centered inside the orbit (All 14 white-label tenant hosts) */
+html[data-fr8-brand="tenant"]:not([data-fr8-theme="classic"]) #initialPageLoadingAnimation::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  box-sizing: border-box;
+  width: 122px;
+  height: 48px;
+  padding: 7px 12px;
+  border-radius: 12px;
+  background-color: var(--fr8-logo-pill-bg, #ffffff);
+  background-image: var(--fr8-logo-url);
+  background-origin: content-box;
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: contain;
+  animation: fr8LogoPulse 1.8s ease-in-out infinite;
 }
 
-html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) [class*="ProductBrandingFreeEditionContainer"] {
+/* --- 2. Global Top Command Header (#global-header) --- */
+html[data-fr8-brand]:not([data-fr8-theme="classic"]) #global-header {
+  background: var(--fr8-header-grad, linear-gradient(90deg, #030914 0%, #081b36 48%, #0a2244 76%, #040d1c 100%)) !important;
+  border-bottom: 1px solid var(--fr8-accent-border, rgba(56, 189, 248, 0.30)) !important;
+  box-shadow: 0 4px 22px rgba(2, 12, 28, 0.32) !important;
+}
+
+html[data-fr8-brand] [class*="ProductBrandingFreeEditionContainer"] {
   display: inline-flex !important;
   align-items: center !important;
   gap: 7px !important;
@@ -122,17 +141,24 @@ html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) [class*="ProductB
 .fr8-header-logo {
   height: 20px !important;
   width: auto !important;
-  max-width: 110px !important;
+  max-width: 118px !important;
   padding: 2px 6px;
-  background: #ffffff;
+  background: var(--fr8-logo-pill-bg, #ffffff);
   border-radius: 6px;
   object-fit: contain;
   vertical-align: middle;
-  box-shadow: 0 0 12px var(--fr8-accent-glow, rgba(56, 189, 248, 0.40));
+  box-shadow: 0 0 12px var(--fr8-accent-glow, rgba(56, 189, 248, 0.36));
 }
 
-/* Pure CSS toggle between Fr8Labs logo mark and stock icon when switching to Classic Stock */
-html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) [class*="ProductBrandingFreeEditionContainer"] > svg {
+html[data-fr8-brand="tenant"] .fr8-header-logo {
+  height: 24px !important;
+  padding: 2px 7px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+/* Hide stock Mattermost compass icon (on Fr8Labs unless Classic Stock; on Tenants ALWAYS so stock icon never leaks) */
+html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) [class*="ProductBrandingFreeEditionContainer"] > svg,
+html[data-fr8-brand="tenant"] [class*="ProductBrandingFreeEditionContainer"] > svg {
   display: none !important;
 }
 
@@ -143,7 +169,7 @@ html[data-fr8-brand="fr8labs"][data-fr8-theme="classic"] .fr8-login-hero-badge {
   display: none !important;
 }
 
-html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) [class*="ProductBrandingFreeEditionContainer"] span:last-child {
+html[data-fr8-brand]:not([data-fr8-theme="classic"]) [class*="ProductBrandingFreeEditionContainer"] span:last-child {
   background: linear-gradient(135deg, var(--fr8-badge-from, rgba(14, 165, 233, 0.28)), var(--fr8-badge-to, rgba(37, 99, 235, 0.24))) !important;
   border: 1px solid var(--fr8-accent-border, rgba(56, 189, 248, 0.42)) !important;
   color: var(--fr8-badge-text, #7dd3fc) !important;
@@ -151,66 +177,66 @@ html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) [class*="ProductB
   border-radius: 999px !important;
   font-weight: 700 !important;
   letter-spacing: 0.06em !important;
-  box-shadow: 0 0 12px rgba(14, 165, 233, 0.16) !important;
+  box-shadow: 0 0 12px var(--fr8-accent-glow, rgba(14, 165, 233, 0.16)) !important;
 }
 
 /* --- 3. Multi-Team Rail & Left Channel Sidebar (#SidebarContainer) --- */
-html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .team-sidebar {
+html[data-fr8-brand]:not([data-fr8-theme="classic"]) .team-sidebar {
   background: var(--fr8-teambar-grad, linear-gradient(180deg, #020710 0%, #051124 100%)) !important;
   border-right: 1px solid rgba(255, 255, 255, 0.07) !important;
 }
 
-html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) #SidebarContainer {
+html[data-fr8-brand]:not([data-fr8-theme="classic"]) #SidebarContainer {
   background-image: var(--fr8-sidebar-grid), var(--fr8-sidebar-grad, linear-gradient(180deg, #050f20 0%, #091c38 54%, #050d1b 100%)) !important;
   background-size: 240px 240px, 100% 100% !important;
   border-right: 1px solid var(--fr8-accent-border, rgba(56, 189, 248, 0.18)) !important;
 }
 
-html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .sidebarHeaderContainer {
-  background: rgba(255, 255, 255, 0.025) !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.07) !important;
+html[data-fr8-brand]:not([data-fr8-theme="classic"]) .sidebarHeaderContainer {
+  background: rgba(255, 255, 255, 0.03) !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
   backdrop-filter: blur(8px);
 }
 
-html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .SidebarChannelNavigator_jumpToButton {
-  background: rgba(255, 255, 255, 0.06) !important;
+html[data-fr8-brand]:not([data-fr8-theme="classic"]) .SidebarChannelNavigator_jumpToButton {
+  background: rgba(255, 255, 255, 0.07) !important;
   border: 1px solid var(--fr8-accent-border, rgba(56, 189, 248, 0.24)) !important;
   border-radius: 10px !important;
   transition: all 0.18s ease !important;
 }
 
-html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .SidebarChannelNavigator_jumpToButton:hover {
-  background: rgba(255, 255, 255, 0.11) !important;
+html[data-fr8-brand]:not([data-fr8-theme="classic"]) .SidebarChannelNavigator_jumpToButton:hover {
+  background: rgba(255, 255, 255, 0.12) !important;
   box-shadow: 0 0 14px var(--fr8-accent-glow, rgba(56, 189, 248, 0.22)) !important;
 }
 
-html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .SidebarChannel > .SidebarLink {
+html[data-fr8-brand]:not([data-fr8-theme="classic"]) .SidebarChannel > .SidebarLink {
   border-radius: 9px !important;
   margin: 2px 8px !important;
   width: calc(100% - 16px) !important;
   transition: background 0.15s ease, transform 0.12s ease !important;
 }
 
-html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .SidebarChannel.active > .SidebarLink,
-html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .SidebarLink.active {
+html[data-fr8-brand]:not([data-fr8-theme="classic"]) .SidebarChannel.active > .SidebarLink,
+html[data-fr8-brand]:not([data-fr8-theme="classic"]) .SidebarLink.active {
   background: var(--fr8-active-pill, linear-gradient(90deg, rgba(14, 165, 233, 0.26) 0%, rgba(37, 99, 235, 0.09) 100%)) !important;
   box-shadow: inset 3px 0 0 var(--sidebar-text-active-border), 0 4px 14px rgba(0, 0, 0, 0.22) !important;
   font-weight: 600 !important;
 }
 
-/* --- 4. Center Channel Canvas, Subtle Centered Fr8Labs Watermark, Sticky Glass Header & Posts --- */
-html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) #app-content {
+/* --- 4. Center Channel Canvas, Centered Brand Watermark, Sticky Glass Header & Posts --- */
+html[data-fr8-brand]:not([data-fr8-theme="classic"]) #app-content {
   position: relative !important;
   background-color: var(--center-channel-bg) !important;
   background-image: var(--fr8-canvas-pattern, var(--fr8-grid-dark)) !important;
   background-size: 640px 420px !important;
 }
 
-html[data-fr8-brand="fr8labs"][data-fr8-mode="light"]:not([data-fr8-theme="classic"]) #app-content {
+html[data-fr8-brand][data-fr8-mode="light"]:not([data-fr8-theme="classic"]) #app-content {
   background-image: var(--fr8-grid-light) !important;
 }
 
-/* Large, faint, stationary light-gray Fr8Labs brand watermark centered behind messages */
+/* Fr8Labs host stationary centered watermark */
 html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) #app-content::before {
   content: "";
   position: absolute;
@@ -229,38 +255,61 @@ html[data-fr8-brand="fr8labs"][data-fr8-mode="light"]:not([data-fr8-theme="class
   opacity: 0.055;
 }
 
+/* Customer tenant stationary centered watermark (aspect-ratio bounded for both wide and square logos) */
+html[data-fr8-brand="tenant"]:not([data-fr8-theme="classic"]) #app-content::before {
+  content: "";
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  width: min(420px, 46%);
+  height: min(210px, 30%);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 0;
+  background-image: var(--fr8-wm-light-url);
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: contain;
+  opacity: 0.055;
+}
+
+html[data-fr8-brand="tenant"][data-fr8-mode="light"]:not([data-fr8-theme="classic"]) #app-content::before {
+  background-image: var(--fr8-wm-dark-url);
+  opacity: 0.055;
+}
+
 /* Make inner scroll wrappers transparent so the stationary watermark shines softly behind posts */
-html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .post-list-holder-by-time,
-html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .post-list__dynamic {
+html[data-fr8-brand]:not([data-fr8-theme="classic"]) .post-list-holder-by-time,
+html[data-fr8-brand]:not([data-fr8-theme="classic"]) .post-list__dynamic {
   background: transparent !important;
 }
 
-html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) #post-list,
-html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) #channel-header,
-html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) #post-create {
+html[data-fr8-brand]:not([data-fr8-theme="classic"]) #post-list,
+html[data-fr8-brand]:not([data-fr8-theme="classic"]) #channel-header,
+html[data-fr8-brand]:not([data-fr8-theme="classic"]) #post-create {
   position: relative;
   z-index: 1;
 }
 
-html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) #channel-header {
-  background: rgba(var(--center-channel-bg-rgb), 0.84) !important;
+html[data-fr8-brand]:not([data-fr8-theme="classic"]) #channel-header {
+  background: rgba(var(--center-channel-bg-rgb), 0.86) !important;
   backdrop-filter: blur(14px) !important;
   -webkit-backdrop-filter: blur(14px) !important;
   border-bottom: 1px solid var(--fr8-accent-border, rgba(56, 189, 248, 0.18)) !important;
-  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06) !important;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05) !important;
 }
 
-html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .post {
+html[data-fr8-brand]:not([data-fr8-theme="classic"]) .post {
   border-radius: 10px !important;
   margin: 2px 10px !important;
   transition: background-color 0.14s ease !important;
 }
 
-html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .Avatar {
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18) !important;
+html[data-fr8-brand]:not([data-fr8-theme="classic"]) .Avatar {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16) !important;
 }
 
-/* Replace Mattermost compass SVG on System posts with official Fr8Labs 'fJ' circular emblem (Fr8Labs host only) */
+/* Replace Mattermost compass SVG on System posts with official Fr8Labs 'fJ' circular emblem (Fr8Labs host) */
 html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .post.post--system .post__img .icon > svg,
 html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .post__img .icon > svg[aria-label="Mattermost Logo"] {
   display: none !important;
@@ -273,140 +322,240 @@ html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .post__img .icon:
   height: 32px !important;
   border-radius: 50% !important;
   background-color: #ffffff !important;
-  background-image: url("data:image/png;base64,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") !important;
+  background-image: url("data:image/png;base64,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") !important;
   background-repeat: no-repeat !important;
   background-position: center center !important;
   background-size: 22px 22px !important;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.28) !important;
 }
 
+/* Replace Mattermost compass SVG on System posts with each customer's own square brand emblem */
+html[data-fr8-brand="tenant"] .post.post--system .post__img .icon > svg,
+html[data-fr8-brand="tenant"] .post__img .icon > svg[aria-label="Mattermost Logo"] {
+  display: none !important;
+}
+
+html[data-fr8-brand="tenant"] .post.post--system .post__img .icon,
+html[data-fr8-brand="tenant"] .post__img .icon:has(> svg[aria-label="Mattermost Logo"]) {
+  display: inline-block !important;
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 50% !important;
+  background-color: #ffffff !important;
+  background-image: var(--fr8-icon-url) !important;
+  background-repeat: no-repeat !important;
+  background-position: center center !important;
+  background-size: 21px 21px !important;
+  border: 1px solid rgba(15, 23, 42, 0.12) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.14) !important;
+}
+
 /* --- 5. Floating Glass Command Composer (#post-create) --- */
-html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) #post-create {
+html[data-fr8-brand]:not([data-fr8-theme="classic"]) #post-create {
   background: transparent !important;
 }
 
-html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) #post-create .AdvancedTextEditor__body {
-  background: rgba(var(--center-channel-bg-rgb), 0.94) !important;
+html[data-fr8-brand]:not([data-fr8-theme="classic"]) #post-create .AdvancedTextEditor__body {
+  background: rgba(var(--center-channel-bg-rgb), 0.95) !important;
   backdrop-filter: blur(12px) !important;
   border: 1px solid var(--fr8-accent-border, rgba(56, 189, 248, 0.28)) !important;
   border-radius: 14px !important;
-  box-shadow: 0 10px 28px rgba(2, 12, 28, 0.16) !important;
+  box-shadow: 0 10px 28px rgba(2, 12, 28, 0.10) !important;
   transition: border-color 0.18s ease, box-shadow 0.18s ease !important;
 }
 
-html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) #post-create .AdvancedTextEditor__body:focus-within {
+html[data-fr8-brand]:not([data-fr8-theme="classic"]) #post-create .AdvancedTextEditor__body:focus-within {
   border-color: var(--button-bg) !important;
-  box-shadow: 0 12px 32px rgba(2, 12, 28, 0.24), 0 0 0 3px rgba(var(--button-bg-rgb), 0.18) !important;
+  box-shadow: 0 12px 32px rgba(2, 12, 28, 0.16), 0 0 0 3px rgba(var(--button-bg-rgb), 0.18) !important;
 }
 
 /* Override Mattermost legacy CSSOM changeCss() hardcoded colors on textareas, inputs, RHS, separators & links */
-html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) body.app__body,
-html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .app__body .custom-textarea,
-html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .app__body textarea.form-control,
-html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .app__body input.form-control,
-html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) #post_textbox,
-html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) #reply_textbox,
-html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) #edit_textbox,
-html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) #quickSwitchInput,
-html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) #searchBox,
-html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .search-bar__container input,
-html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .app__body .sidebar--right,
-html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .app__body .date-separator .separator__text,
-html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .app__body .emoji-picker {
+html[data-fr8-brand]:not([data-fr8-theme="classic"]) body.app__body,
+html[data-fr8-brand]:not([data-fr8-theme="classic"]) .app__body .custom-textarea,
+html[data-fr8-brand]:not([data-fr8-theme="classic"]) .app__body textarea.form-control,
+html[data-fr8-brand]:not([data-fr8-theme="classic"]) .app__body input.form-control,
+html[data-fr8-brand]:not([data-fr8-theme="classic"]) #post_textbox,
+html[data-fr8-brand]:not([data-fr8-theme="classic"]) #reply_textbox,
+html[data-fr8-brand]:not([data-fr8-theme="classic"]) #edit_textbox,
+html[data-fr8-brand]:not([data-fr8-theme="classic"]) #quickSwitchInput,
+html[data-fr8-brand]:not([data-fr8-theme="classic"]) #searchBox,
+html[data-fr8-brand]:not([data-fr8-theme="classic"]) .search-bar__container input,
+html[data-fr8-brand]:not([data-fr8-theme="classic"]) .app__body .sidebar--right,
+html[data-fr8-brand]:not([data-fr8-theme="classic"]) .app__body .date-separator .separator__text,
+html[data-fr8-brand]:not([data-fr8-theme="classic"]) .app__body .emoji-picker {
   color: var(--center-channel-color) !important;
   caret-color: var(--sidebar-text-active-border) !important;
 }
 
-html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .app__body .custom-textarea::placeholder,
-html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .app__body input.form-control::placeholder,
-html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .search-bar__container input::placeholder {
+html[data-fr8-brand]:not([data-fr8-theme="classic"]) .app__body .custom-textarea::placeholder,
+html[data-fr8-brand]:not([data-fr8-theme="classic"]) .app__body input.form-control::placeholder,
+html[data-fr8-brand]:not([data-fr8-theme="classic"]) .search-bar__container input::placeholder {
   color: rgba(var(--center-channel-color-rgb), 0.48) !important;
   opacity: 1 !important;
 }
 
-html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .app__body .btn.btn-transparent,
-html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .app__body .channel-header__info .header-dropdown__icon {
+html[data-fr8-brand]:not([data-fr8-theme="classic"]) .app__body .btn.btn-transparent,
+html[data-fr8-brand]:not([data-fr8-theme="classic"]) .app__body .channel-header__info .header-dropdown__icon {
   color: rgba(var(--center-channel-color-rgb), 0.78) !important;
 }
 
-html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .app__body .channel-header .pinned-posts-button svg,
-html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .app__body .channel-header .channel-header_plugin-dropdown svg,
-html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .app__body .edit-post__actions .icon svg {
+html[data-fr8-brand]:not([data-fr8-theme="classic"]) .app__body .channel-header .pinned-posts-button svg,
+html[data-fr8-brand]:not([data-fr8-theme="classic"]) .app__body .channel-header .channel-header_plugin-dropdown svg,
+html[data-fr8-brand]:not([data-fr8-theme="classic"]) .app__body .edit-post__actions .icon svg {
   fill: rgba(var(--center-channel-color-rgb), 0.78) !important;
 }
 
-html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .app__body .date-separator .separator__hr,
-html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .app__body hr {
+html[data-fr8-brand]:not([data-fr8-theme="classic"]) .app__body .date-separator .separator__hr,
+html[data-fr8-brand]:not([data-fr8-theme="classic"]) .app__body hr {
   border-color: rgba(var(--center-channel-color-rgb), 0.16) !important;
 }
 
-html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .app__body .post-message__text a,
-html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .app__body .color--link {
+html[data-fr8-brand]:not([data-fr8-theme="classic"]) .app__body .post-message__text a,
+html[data-fr8-brand]:not([data-fr8-theme="classic"]) .app__body .color--link {
   color: var(--link-color) !important;
 }
 
-/* --- 6. Bespoke Maritime Command Login Experience (/login on Fr8Labs host ONLY) --- */
+/* --- 6. Branded Command Login Experience (/login across Fr8Labs & All 14 Customer Portals) --- */
+/* 6A. Fr8Labs Login & Tenant Dark-Mode (<Brand> Midnight) Login */
 html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .header-footer-route,
-html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .header-footer-route-container {
+html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .header-footer-route-container,
+html[data-fr8-brand="tenant"][data-fr8-mode="dark"]:not([data-fr8-theme="classic"]) .header-footer-route,
+html[data-fr8-brand="tenant"][data-fr8-mode="dark"]:not([data-fr8-theme="classic"]) .header-footer-route-container {
   min-height: 100vh !important;
-  background-color: #050d1d !important;
+  background-color: var(--fr8-login-dark-bg, #050d1d) !important;
   background-image:
-    radial-gradient(circle at 18% 22%, rgba(14, 165, 233, 0.24) 0%, transparent 48%),
-    radial-gradient(circle at 82% 76%, rgba(37, 99, 235, 0.22) 0%, transparent 50%),
+    radial-gradient(circle at 18% 22%, var(--fr8-login-glow-1, rgba(14, 165, 233, 0.24)) 0%, transparent 48%),
+    radial-gradient(circle at 82% 76%, var(--fr8-login-glow-2, rgba(37, 99, 235, 0.22)) 0%, transparent 50%),
     var(--fr8-grid-dark) !important;
   background-size: 100% 100%, 100% 100%, 640px 420px !important;
 }
 
-html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .login-body {
+html[data-fr8-brand]:not([data-fr8-theme="classic"]) .login-body {
   background: transparent !important;
 }
 
 html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .header-footer-route .hfroute-header,
-html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .header-footer-route .hfroute-footer {
+html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .header-footer-route .hfroute-footer,
+html[data-fr8-brand="tenant"][data-fr8-mode="dark"]:not([data-fr8-theme="classic"]) .header-footer-route .hfroute-header,
+html[data-fr8-brand="tenant"][data-fr8-mode="dark"]:not([data-fr8-theme="classic"]) .header-footer-route .hfroute-footer {
   background: transparent !important;
   color: rgba(226, 232, 240, 0.85) !important;
 }
 
-html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .header-footer-route .hfroute-footer a {
-  color: #7dd3fc !important;
+html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .header-footer-route .hfroute-footer a,
+html[data-fr8-brand="tenant"][data-fr8-mode="dark"]:not([data-fr8-theme="classic"]) .header-footer-route .hfroute-footer a {
+  color: var(--fr8-brand-accent, #7dd3fc) !important;
 }
 
-html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .login-body-card {
-  background: rgba(10, 22, 42, 0.84) !important;
+html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .login-body-card,
+html[data-fr8-brand="tenant"][data-fr8-mode="dark"]:not([data-fr8-theme="classic"]) .login-body-card {
+  background: var(--fr8-login-card-dark, rgba(10, 22, 42, 0.86)) !important;
   backdrop-filter: blur(20px) !important;
   -webkit-backdrop-filter: blur(20px) !important;
-  border: 1px solid rgba(56, 189, 248, 0.30) !important;
+  border: 1px solid var(--fr8-accent-border, rgba(56, 189, 248, 0.30)) !important;
   border-radius: 18px !important;
-  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55), 0 0 40px rgba(14, 165, 233, 0.12) !important;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55), 0 0 40px var(--fr8-login-glow-1, rgba(14, 165, 233, 0.12)) !important;
   color: #f1f5f9 !important;
 }
 
 html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .login-body-card-title,
-html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .login-body-message-title {
+html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .login-body-message-title,
+html[data-fr8-brand="tenant"][data-fr8-mode="dark"]:not([data-fr8-theme="classic"]) .login-body-card-title,
+html[data-fr8-brand="tenant"][data-fr8-mode="dark"]:not([data-fr8-theme="classic"]) .login-body-message-title {
   color: #f8fafc !important;
 }
 
-html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .login-body-message-subtitle {
+html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .login-body-message-subtitle,
+html[data-fr8-brand="tenant"][data-fr8-mode="dark"]:not([data-fr8-theme="classic"]) .login-body-message-subtitle {
   color: #94a3b8 !important;
 }
 
-html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .login-body-card input.Input {
-  background: rgba(15, 29, 54, 0.85) !important;
+html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .login-body-card input.Input,
+html[data-fr8-brand="tenant"][data-fr8-mode="dark"]:not([data-fr8-theme="classic"]) .login-body-card input.Input {
+  background: rgba(15, 23, 42, 0.85) !important;
   color: #f8fafc !important;
-  border-color: rgba(56, 189, 248, 0.28) !important;
+  border-color: var(--fr8-accent-border, rgba(56, 189, 248, 0.28)) !important;
 }
 
-html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .login-body-card .Input_legend {
-  background: #0b182f !important;
-  color: #7dd3fc !important;
+html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .login-body-card .Input_legend,
+html[data-fr8-brand="tenant"][data-fr8-mode="dark"]:not([data-fr8-theme="classic"]) .login-body-card .Input_legend {
+  background: #0f172a !important;
+  color: var(--fr8-brand-accent, #7dd3fc) !important;
 }
 
-html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .login-body-card .btn-primary {
-  background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%) !important;
-  border: 1px solid rgba(125, 211, 252, 0.4) !important;
+/* 6B. Customer Executive Daylight Login (<Brand> Daylight default on all 14 customer portals) */
+html[data-fr8-brand="tenant"][data-fr8-mode="light"]:not([data-fr8-theme="classic"]) .header-footer-route,
+html[data-fr8-brand="tenant"][data-fr8-mode="light"]:not([data-fr8-theme="classic"]) .header-footer-route-container {
+  min-height: 100vh !important;
+  background-color: #f4f7fb !important;
+  background-image:
+    radial-gradient(circle at 14% 18%, var(--fr8-login-glow-1, rgba(14, 165, 233, 0.14)) 0%, transparent 46%),
+    radial-gradient(circle at 86% 80%, var(--fr8-login-glow-2, rgba(37, 99, 235, 0.11)) 0%, transparent 48%),
+    var(--fr8-grid-light) !important;
+  background-size: 100% 100%, 100% 100%, 640px 420px !important;
+}
+
+html[data-fr8-brand="tenant"][data-fr8-mode="light"]:not([data-fr8-theme="classic"]) .header-footer-route .hfroute-header,
+html[data-fr8-brand="tenant"][data-fr8-mode="light"]:not([data-fr8-theme="classic"]) .header-footer-route .hfroute-footer {
+  background: transparent !important;
+  color: #475569 !important;
+}
+
+html[data-fr8-brand="tenant"][data-fr8-mode="light"]:not([data-fr8-theme="classic"]) .header-footer-route .hfroute-footer a {
+  color: var(--fr8-brand-primary, #0284c7) !important;
+  font-weight: 600 !important;
+}
+
+html[data-fr8-brand="tenant"][data-fr8-mode="light"]:not([data-fr8-theme="classic"]) .login-body-card {
+  background: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border: 1px solid var(--fr8-accent-border, rgba(15, 23, 42, 0.14)) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.10), 0 0 0 1px rgba(255, 255, 255, 0.9) inset !important;
+  color: #0f172a !important;
+}
+
+html[data-fr8-brand="tenant"] .login-body-message-title {
+  font-size: 40px !important;
+  line-height: 1.16 !important;
+  letter-spacing: -0.02em !important;
+  max-width: 460px !important;
+  margin-bottom: 14px !important;
+}
+
+html[data-fr8-brand="tenant"][data-fr8-mode="light"]:not([data-fr8-theme="classic"]) .login-body-card-title,
+html[data-fr8-brand="tenant"][data-fr8-mode="light"]:not([data-fr8-theme="classic"]) .login-body-message-title {
+  color: #0f172a !important;
+}
+
+html[data-fr8-brand="tenant"][data-fr8-mode="light"]:not([data-fr8-theme="classic"]) .login-body-message-subtitle {
+  color: #475569 !important;
+}
+
+html[data-fr8-brand="tenant"][data-fr8-mode="light"]:not([data-fr8-theme="classic"]) .login-body-card input.Input {
+  background: #f8fafc !important;
+  color: #0f172a !important;
+  border-color: rgba(15, 23, 42, 0.18) !important;
+}
+
+html[data-fr8-brand="tenant"][data-fr8-mode="light"]:not([data-fr8-theme="classic"]) .login-body-card .Input_legend {
+  background: #ffffff !important;
+  color: var(--fr8-brand-primary, #0284c7) !important;
+}
+
+html[data-fr8-brand="tenant"][data-fr8-mode="light"]:not([data-fr8-theme="classic"]) .login-body-card-form-link a {
+  color: var(--fr8-brand-primary, #0284c7) !important;
+  font-weight: 600 !important;
+}
+
+html[data-fr8-brand]:not([data-fr8-theme="classic"]) .login-body-card .btn-primary {
+  background: var(--fr8-btn-grad, linear-gradient(135deg, #0284c7 0%, #2563eb 100%)) !important;
+  border: 1px solid var(--fr8-accent-border, rgba(125, 211, 252, 0.4)) !important;
+  color: #ffffff !important;
   border-radius: 10px !important;
   font-weight: 700 !important;
-  box-shadow: 0 8px 22px rgba(2, 132, 199, 0.36) !important;
+  box-shadow: 0 8px 22px var(--fr8-btn-shadow, rgba(2, 132, 199, 0.34)) !important;
 }
 
 .fr8-login-hero-badge {
@@ -416,18 +565,20 @@ html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .login-body-card 
   padding: 12px 14px;
   margin-bottom: 18px;
   border-radius: 12px;
-  background: linear-gradient(135deg, rgba(14, 165, 233, 0.16) 0%, rgba(37, 99, 235, 0.10) 100%);
-  border: 1px solid rgba(56, 189, 248, 0.28);
+  background: var(--fr8-login-badge-bg, linear-gradient(135deg, rgba(14, 165, 233, 0.16) 0%, rgba(37, 99, 235, 0.10) 100%));
+  border: 1px solid var(--fr8-accent-border, rgba(56, 189, 248, 0.28));
 }
 
 .fr8-login-hero-badge img {
-  height: 28px;
+  height: 32px;
   width: auto;
+  max-width: 138px;
   padding: 4px 9px;
-  background: #ffffff;
+  background: var(--fr8-logo-pill-bg, #ffffff);
   border-radius: 8px;
+  border: 1px solid rgba(15, 23, 42, 0.08);
   object-fit: contain;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
 }
 
 .fr8-login-hero-meta {
@@ -440,17 +591,33 @@ html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .login-body-card 
   font-size: 14px;
   font-weight: 700;
   color: #f8fafc;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
+}
+
+html[data-fr8-brand="tenant"][data-fr8-mode="light"] .fr8-login-hero-title {
+  color: #0f172a;
 }
 
 .fr8-login-hero-sub {
   font-size: 11.5px;
-  color: #7dd3fc;
-  font-weight: 500;
+  color: var(--fr8-brand-accent, #7dd3fc);
+  font-weight: 600;
+}
+
+html[data-fr8-brand="tenant"][data-fr8-mode="light"] .fr8-login-hero-sub {
+  color: var(--fr8-brand-primary, #0284c7);
 }
 
 html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .header-footer-route .hfroute-header .header-logo-link svg,
-html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .header-footer-route .hfroute-header .free-banner-badge {
+html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .header-footer-route .hfroute-header .free-banner-badge,
+html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .header-footer-route .hfroute-header .freeBadge,
+html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .header-footer-route .hfroute-header .header-logo-link + .header-logo-link,
+html[data-fr8-brand="tenant"] .header-footer-route .hfroute-header .header-logo-link svg,
+html[data-fr8-brand="tenant"] .header-footer-route .hfroute-header .free-banner-badge,
+html[data-fr8-brand="tenant"] .header-footer-route .hfroute-header .freeBadge,
+html[data-fr8-brand="tenant"] .header-footer-route .hfroute-header .header-logo-link + .header-logo-link,
+html[data-fr8-brand="tenant"] .login-body-custom-branding-image,
+html[data-fr8-brand="tenant"] .login-body-custom-branding-markdown {
   display: none !important;
 }
 
@@ -461,18 +628,26 @@ html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .header-footer-ro
 }
 
 .fr8-login-top-brand img {
-  height: 26px;
+  height: 30px;
   width: auto;
+  max-width: 136px;
   padding: 4px 8px;
-  background: #ffffff;
+  background: var(--fr8-logo-pill-bg, #ffffff);
   border-radius: 8px;
+  border: 1px solid rgba(15, 23, 42, 0.10);
+  object-fit: contain;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.10);
 }
 
 .fr8-login-top-brand span {
   font-size: 16px;
   font-weight: 700;
   color: #f8fafc;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
+}
+
+html[data-fr8-brand="tenant"][data-fr8-mode="light"] .fr8-login-top-brand span {
+  color: #0f172a;
 }
 
 .fr8-login-route-card {
@@ -481,8 +656,13 @@ html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .header-footer-ro
   max-width: 440px;
   border-radius: 14px;
   background: rgba(8, 20, 40, 0.72);
-  border: 1px solid rgba(56, 189, 248, 0.28);
+  border: 1px solid var(--fr8-accent-border, rgba(56, 189, 248, 0.28));
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+}
+
+html[data-fr8-brand="tenant"][data-fr8-mode="light"] .fr8-login-route-card {
+  background: rgba(255, 255, 255, 0.90);
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.08);
 }
 
 .fr8-login-route-pills {
@@ -495,14 +675,14 @@ html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .header-footer-ro
 .fr8-login-route-pills span {
   padding: 3px 10px;
   border-radius: 999px;
-  background: rgba(14, 165, 233, 0.16);
-  border: 1px solid rgba(56, 189, 248, 0.32);
-  color: #bae6fd;
+  background: var(--fr8-login-pill-bg, rgba(14, 165, 233, 0.16));
+  border: 1px solid var(--fr8-accent-border, rgba(56, 189, 248, 0.32));
+  color: var(--fr8-login-pill-text, #bae6fd);
   font-size: 11px;
   font-weight: 600;
 }
 
-/* --- 7. Interactive Top-Bar Fr8Labs Theme Studio Pill & Popover --- */
+/* --- 7. Interactive Top-Bar Theme Studio Pill & Popover --- */
 .fr8-theme-studio-wrap {
   position: relative;
   display: inline-flex;
@@ -518,9 +698,9 @@ html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .header-footer-ro
   height: 28px;
   padding: 0 11px;
   border-radius: 999px;
-  border: 1px solid rgba(125, 211, 252, 0.36);
-  background: linear-gradient(135deg, rgba(14, 165, 233, 0.22) 0%, rgba(37, 99, 235, 0.18) 100%);
-  color: #e0f2fe;
+  border: 1px solid var(--fr8-pill-border, rgba(125, 211, 252, 0.36));
+  background: var(--fr8-pill-bg, linear-gradient(135deg, rgba(14, 165, 233, 0.22) 0%, rgba(37, 99, 235, 0.18) 100%));
+  color: #f8fafc;
   font-size: 11.5px;
   font-weight: 600;
   letter-spacing: 0.02em;
@@ -530,8 +710,8 @@ html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .header-footer-ro
 }
 
 .fr8-theme-studio-btn:hover {
-  background: linear-gradient(135deg, rgba(14, 165, 233, 0.36) 0%, rgba(37, 99, 235, 0.30) 100%);
-  box-shadow: 0 0 14px rgba(56, 189, 248, 0.32);
+  filter: brightness(1.12);
+  box-shadow: 0 0 14px var(--fr8-accent-glow, rgba(56, 189, 248, 0.32));
   color: #ffffff;
 }
 
@@ -539,8 +719,8 @@ html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .header-footer-ro
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #38bdf8;
-  box-shadow: 0 0 8px #38bdf8;
+  background: var(--fr8-brand-accent, #38bdf8);
+  box-shadow: 0 0 8px var(--fr8-brand-accent, #38bdf8);
 }
 
 .fr8-theme-menu {
@@ -550,9 +730,9 @@ html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .header-footer-ro
   width: 248px;
   padding: 8px;
   border-radius: 14px;
-  background: rgba(8, 18, 36, 0.96);
+  background: var(--fr8-menu-bg, rgba(8, 18, 36, 0.96));
   backdrop-filter: blur(18px);
-  border: 1px solid rgba(56, 189, 248, 0.32);
+  border: 1px solid var(--fr8-accent-border, rgba(56, 189, 248, 0.32));
   box-shadow: 0 18px 44px rgba(0, 0, 0, 0.50);
   display: none;
   flex-direction: column;
@@ -569,7 +749,7 @@ html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .header-footer-ro
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
-  color: #7dd3fc;
+  color: var(--fr8-brand-accent, #7dd3fc);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   margin-bottom: 2px;
 }
@@ -591,13 +771,13 @@ html[data-fr8-brand="fr8labs"]:not([data-fr8-theme="classic"]) .header-footer-ro
 }
 
 .fr8-theme-opt:hover {
-  background: rgba(56, 189, 248, 0.12);
+  background: rgba(255, 255, 255, 0.09);
   color: #ffffff;
 }
 
 .fr8-theme-opt.active {
-  background: rgba(14, 165, 233, 0.22);
-  border-color: rgba(56, 189, 248, 0.40);
+  background: var(--fr8-active-pill, rgba(14, 165, 233, 0.22));
+  border-color: var(--fr8-accent-border, rgba(56, 189, 248, 0.40));
   color: #ffffff;
   font-weight: 700;
 }

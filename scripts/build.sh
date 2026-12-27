@@ -43,10 +43,13 @@ cp -f "${REPO_ROOT}/branding/favicons/"*.png "${SRC_DIR}/webapp/channels/src/ima
 echo "=== [4/6] Building webapp static assets (Node $(node -v), npm $(npm -v)) ==="
 pushd "${SRC_DIR}/webapp" >/dev/null
 CI=true NODE_OPTIONS="--max-old-space-size=8192" make dist
-# Bundle decoupled, hostname-safe Fr8Labs Theme Studio assets into compiled client/ dist
+# Bundle decoupled, hostname-safe Fr8Labs & Multi-Tenant White-Label Theme Studio assets into compiled client/ dist
 cp -f "${REPO_ROOT}/branding/fr8labs_logo.png" "${SRC_DIR}/webapp/channels/dist/fr8labs_logo.png"
 cp -f "${REPO_ROOT}/branding/fr8labs_watermark_light.png" "${SRC_DIR}/webapp/channels/dist/fr8labs_watermark_light.png"
 cp -f "${REPO_ROOT}/branding/fr8labs_watermark_dark.png" "${SRC_DIR}/webapp/channels/dist/fr8labs_watermark_dark.png"
+mkdir -p "${SRC_DIR}/webapp/channels/dist/tenants"
+cp -f "${REPO_ROOT}/branding/tenants/"*.png "${SRC_DIR}/webapp/channels/dist/tenants/"
+cp -f "${REPO_ROOT}/branding/tenants/tenants_manifest.json" "${SRC_DIR}/webapp/channels/dist/tenants/tenants_manifest.json"
 cp -f "${REPO_ROOT}/branding/fr8labs-theme-studio.css" "${SRC_DIR}/webapp/channels/dist/fr8labs-theme-studio.css"
 cp -f "${REPO_ROOT}/branding/fr8labs-theme-studio.js" "${SRC_DIR}/webapp/channels/dist/fr8labs-theme-studio.js"
 python3 - "${SRC_DIR}/webapp/channels/dist/root.html" << 'PY'
@@ -54,7 +57,7 @@ import sys
 p = sys.argv[1]
 h = open(p).read()
 if "fr8labs-theme-studio.js" not in h:
-    tags = '<link rel="stylesheet" href="/static/fr8labs-theme-studio.css?v=12"><script src="/static/fr8labs-theme-studio.js?v=12"></script>'
+    tags = '<link rel="stylesheet" href="/static/fr8labs-theme-studio.css?v=15"><script src="/static/fr8labs-theme-studio.js?v=15"></script>'
     if '<script src="/static/main.' in h:
         h = h.replace('<script src="/static/main.', tags + '<script src="/static/main.', 1)
     else:

@@ -1,0 +1,134 @@
+{
+  "ninjavan": {
+    "name": "Ninja Van",
+    "badge": "FREIGHT FMS",
+    "primary": "#c0072c",
+    "accent": "#ff3b5c",
+    "pillBg": "#ffffff",
+    "hosts": [
+      "chat-freight.ninjavan.co"
+    ]
+  },
+  "ailogistics": {
+    "name": "AI Logistics",
+    "badge": "DIGITAL FMS",
+    "primary": "#0884e0",
+    "accent": "#38bdf8",
+    "pillBg": "#ffffff",
+    "hosts": [
+      "mattermost.ailogistics.ph"
+    ]
+  },
+  "akmshipping": {
+    "name": "AKM Shipping",
+    "badge": "GLOBAL FREIGHT",
+    "primary": "#c85000",
+    "accent": "#fb923c",
+    "pillBg": "#ffffff",
+    "hosts": [
+      "mattermost.akmshipping.com"
+    ]
+  },
+  "dartforwarding": {
+    "name": "DART Global",
+    "badge": "FORWARDING",
+    "primary": "#283940",
+    "accent": "#38bdf8",
+    "darkButton": "#0284c7",
+    "pillBg": "#ffffff",
+    "hosts": [
+      "mattermost.dartforwarding.com"
+    ]
+  },
+  "gogauge": {
+    "name": "Go Gauge",
+    "badge": "LOGISTICS",
+    "primary": "#0c4e94",
+    "accent": "#ef4444",
+    "pillBg": "#ffffff",
+    "hosts": [
+      "mattermost.gogauge.co"
+    ]
+  },
+  "kingsmen": {
+    "name": "Kingsmen Global",
+    "badge": "LOGISTICS",
+    "primary": "#00369b",
+    "accent": "#60a5fa",
+    "pillBg": "#ffffff",
+    "hosts": [
+      "mattermost.kingsmenglobal.com"
+    ]
+  },
+  "linkasia": {
+    "name": "LinkAsia",
+    "badge": "FORWARDING",
+    "primary": "#004aad",
+    "accent": "#38bdf8",
+    "pillBg": "#ffffff",
+    "hosts": [
+      "mattermost.linkasiacorp.com"
+    ]
+  },
+  "mattroy": {
+    "name": "MattRoy",
+    "badge": "LOGISTICS",
+    "primary": "#2562bb",
+    "accent": "#60a5fa",
+    "pillBg": "#ffffff",
+    "hosts": [
+      "mattermost.mattroy.com.my"
+    ]
+  },
+  "mumnet": {
+    "name": "M&M Logistics",
+    "badge": "MILITZER & MUENCH",
+    "primary": "#2453a1",
+    "accent": "#60a5fa",
+    "pillBg": "#ffffff",
+    "hosts": [
+      "mattermost.mumnet.sg",
+      "mattermost.mumnet.id"
+    ]
+  },
+  "quanterm": {
+    "name": "Quanterm",
+    "badge": "LOGISTICS",
+    "primary": "#883494",
+    "accent": "#d946ef",
+    "pillBg": "#ffffff",
+    "hosts": [
+      "mattermost.quanterm.com"
+    ]
+  },
+  "timlogistics": {
+    "name": "TIM Logistics",
+    "badge": "DIGITAL PORTAL",
+    "primary": "#008115",
+    "accent": "#22c55e",
+    "pillBg": "#ffffff",
+    "hosts": [
+      "mattermost.timlogistics.my"
+    ]
+  },
+  "uei": {
+    "name": "UEI Logistics",
+    "badge": "GLOBAL FREIGHT",
+    "primary": "#2a2991",
+    "accent": "#818cf8",
+    "pillBg": "#ffffff",
+    "hosts": [
+      "mattermost.uei.com.sg"
+    ]
+  },
+  "wpc": {
+    "name": "WPC Logistics",
+    "badge": "DIGITAL PLATFORM",
+    "primary": "#0077b6",
+    "accent": "#38bdf8",
+    "pillBg": "#ffffff",
+    "hosts": [
+      "mattermost.wp.com.sg"
+    ]
+  }
+}
